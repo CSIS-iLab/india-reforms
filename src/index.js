@@ -25,7 +25,6 @@ render(
   document.getElementById('root')
 )
 
-// If you want your app to work offline and load faster, you can change
-// unregister() to register() below. Note this comes with some pitfalls.
-// Learn more about service workers: https://bit.ly/CRA-PWA
-serviceWorker.register()
+// The site no longer uses a service worker. unregister() removes any that a
+// browser still has; public/service-worker.js clears the old saved copies.
+serviceWorker.unregister()
