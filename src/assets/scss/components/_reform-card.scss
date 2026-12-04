@@ -60,6 +60,12 @@
       padding: 1em 2em;
     }
 
+    // Keep the difficulty under the title: without a full-width header, a
+    // short title leaves room for the difficulty to sit beside it.
+    > .header {
+      width: 100%;
+    }
+
     > .description {
       &.trunctate {
         /* stylelint-disable-next-line value-no-vendor-prefix */
