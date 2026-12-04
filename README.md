@@ -2,17 +2,24 @@
 The website for the India Reforms
 It is built using [Create React App Rewired](https://github.com/timarney/react-app-rewired) and [React Snapshot](https://github.com/geelen/react-snapshot)
 
-Now using [Decap CMS](https://decapcms.org) and this project was updated to use node `v16.20.2`
-Data is connected to a site in the CSIS forestry.io account. When the json file content on forestry.io is saved, a new deploy is triggered runs a build script that grabs the latest data from  src/app/reforms.json
-
-
-
+Content is edited with [Decap CMS](https://decapcms.org) (it replaced Forestry, which has shut down). The project uses node `v16.20.2`.
 
 ## Table of Contents
+* [Editing content](#editing-content)
 * [Quick-Start Instructions](#quick-start-instructions)
 * [What's Included](#whats-included)
 * [Project Organization](#project-organization)
 * [Contributing](#contributing)
+
+## Editing content
+- Editors sign in to the CMS at [indiareforms.csis.org/admin](https://indiareforms.csis.org/admin/) with a Netlify Identity account on the `csis-india-reforms` Netlify site.
+- The CMS edits one file: `src/app/india-reforms.json`, the current scorecard (3.0, 2024-29). Saving commits the change straight to `master` as "Update Reform “india-reforms”", and Netlify then rebuilds and deploys the site.
+- The CMS settings (fields, branch, file path) are in `public/admin/config.yml`.
+- These are not in the CMS and have to be edited in code:
+  - `src/app/india-reforms-2019.json`: the data behind the 2019-24 archive at `/2019reforms`.
+  - `src/content/homepage.md`, `src/content/homepage2019.md` and `src/content/footer.md`: page text.
+- To use the CMS locally, run `npm start` (it also starts `decap-server`) and open `http://localhost:3000/admin/`. Because `local_backend` is on, changes are saved to your local files instead of GitHub.
+- `src/app/reforms.json` and the `.forestry` folder are left over from Forestry and are no longer used.
 
 ## Quick-start Instructions
 ```shell
@@ -76,7 +83,7 @@ $ serve -s build
 Contains styles, images, and fonts
 
 ### src/content
-The `content` folder contains markdown files that can be used to set up a routes in App.js, or for use throughout the site. Markdown can be parsed using the GetData.js helper. Files produced by forestry in markdown, yaml, json or other formats can go here.
+The `content` folder contains markdown files that can be used to set up a routes in App.js, or for use throughout the site. Markdown can be parsed using the GetData.js helper.
 
 ### src/app
 Contains helper utility functions, React components, layouts, that render elements that may be repeated through out the site. Pages have state and lifecycle methods. App.js sets up data flow and routing.
@@ -87,8 +94,8 @@ Can contain lambda functions that will run provided an npm script and netlify.to
 ### public
 Contains the page template. Only files inside public can be used from public/index.html. [learn more](https://facebook.github.io/create-react-app/docs/using-the-public-folder#docsNav)
 
-### forestry
-Configuration files for the Forestry CMS can live here, including the front matter UI fields and settings for the different content types.
+### public/admin
+The Decap CMS page (`index.html`) and its settings (`config.yml`). See [Editing content](#editing-content).
 
 ## Contributing
 ### Branching
