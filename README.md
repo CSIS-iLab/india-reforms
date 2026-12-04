@@ -4,6 +4,13 @@ It is built using [Create React App Rewired](https://github.com/timarney/react-a
 
 Content is edited with [Decap CMS](https://decapcms.org) (it replaced Forestry, which has shut down). The project uses node `v16.20.2`.
 
+## Table of Contents
+* [Editing content](#editing-content)
+* [Quick-Start Instructions](#quick-start-instructions)
+* [What's Included](#whats-included)
+* [Project Organization](#project-organization)
+* [Contributing](#contributing)
+
 ## Editing content
 - Editors sign in to the CMS at [indiareforms.csis.org/admin](https://indiareforms.csis.org/admin/) with a Netlify Identity account on the `csis-india-reforms` Netlify site.
 - The CMS edits one file: `src/app/india-reforms.json`, the current scorecard (3.0, 2024-29). Saving commits the change straight to `master` as "Update Reform “india-reforms”", and Netlify then rebuilds and deploys the site.
@@ -13,13 +20,6 @@ Content is edited with [Decap CMS](https://decapcms.org) (it replaced Forestry, 
   - `src/content/homepage.md`, `src/content/homepage2019.md` and `src/content/footer.md`: page text.
 - To use the CMS locally, run `npm start` (it also starts `decap-server`) and open `http://localhost:3000/admin/`. Because `local_backend` is on, changes are saved to your local files instead of GitHub.
 - `src/app/reforms.json` and the `.forestry` folder are left over from Forestry and are no longer used.
-
-## Table of Contents
-* [Editing content](#editing-content)
-* [Quick-Start Instructions](#quick-start-instructions)
-* [What's Included](#whats-included)
-* [Project Organization](#project-organization)
-* [Contributing](#contributing)
 
 ## Quick-start Instructions
 ```shell
